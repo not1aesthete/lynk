@@ -23,13 +23,11 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = "lynk", dist = Dist.CLIENT)
 public final class Lynk {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
-    private static final ModConfigSpec.ConfigValue<String> HOST =
-            BUILDER.comment("bore server address").define("server", "bore.pub");
     static final ModConfigSpec.ConfigValue<Integer> AURA =
             BUILDER.comment("0 off, 1 halo, 2 sakura, 3 hearts, 4 soul fire").define("aura", 0);
     private static final ModConfigSpec SPEC = BUILDER.build();
 
-    private Bore tunnel;
+    private Pinggy tunnel;
     private String address;
     private IntegratedServer hosted;
 
@@ -66,7 +64,7 @@ public final class Lynk {
     private void open(int port) {
         stop();
         Minecraft mc = Minecraft.getInstance();
-        Bore bore = new Bore(HOST.get(), 7835, port);
+        Pinggy bore = new Pinggy(port);
         tunnel = bore;
         say(Component.literal("Открываю туннель..."));
         bore.start(
