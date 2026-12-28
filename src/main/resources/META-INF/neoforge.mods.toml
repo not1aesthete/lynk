@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="lynk"
+version="1.0.0"
+displayName="Lynk"
+description="Play your LAN world with friends over the internet."
+
+[[dependencies.lynk]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+side="BOTH"
+
+[[dependencies.lynk]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+side="BOTH"
